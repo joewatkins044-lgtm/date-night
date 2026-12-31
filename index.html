@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A question for you</title>
+<meta name="robots" content="noindex">
+<meta property="og:title" content="A question for you">
+<meta property="og:description" content="Tap to answer.">
+<meta name="claude:search" content="A tap-through date invitation. The person opening it answers a few questions by tapping a response, and each answer punches a heart in a ticket stub. At the end it prints a date ticket image with every choice on it, ready to send. Bright cherry red and pink, like a carnival ticket. The owner can edit all the questions and answers in the page. Also: date invite, date quiz, will you go out with me.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;700&family=Shrikhand&display=swap">
+<style id="css">
+:root{--red:#d3203a;--deep:#b8162f;--pink:#ffd3dc;--ink:#3d0613;--blue:#2137d6}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;color-scheme:light;color:var(--ink);font:500 17px/1.5 Figtree,system-ui,sans-serif;background:var(--red) repeating-conic-gradient(from 0deg at 50% 42%,var(--deep) 0 9deg,var(--red) 9deg 18deg) fixed}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#app{min-height:100%;display:grid;align-content:center;justify-items:center;gap:16px;padding:24px 16px}
+h1{font:400 clamp(34px,9.5vw,50px)/1.08 Shrikhand,Georgia,serif;margin:0;text-wrap:balance;overflow-wrap:anywhere}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.ticket{width:min(100%,440px);animation:in .35s ease-out}
+@keyframes in{from{transform:translateY(18px) rotate(-1.5deg)}}
+.top,.stub{background:var(--pink);--m:#0000 97%,#000}
+.top{padding:36px 28px 32px;border-radius:14px 14px 0 0;display:grid;gap:26px;-webkit-mask:radial-gradient(circle 15px at 0 100%,var(--m)) 0 0/51% 100% no-repeat,radial-gradient(circle 15px at 100% 100%,var(--m)) 100% 0/51% 100% no-repeat;mask:radial-gradient(circle 15px at 0 100%,var(--m)) 0 0/51% 100% no-repeat,radial-gradient(circle 15px at 100% 100%,var(--m)) 100% 0/51% 100% no-repeat}
+.stub{position:relative;padding:20px 28px;border-radius:0 0 14px 14px;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:84px;-webkit-mask:radial-gradient(circle 15px at 0 0,var(--m)) 0 0/51% 100% no-repeat,radial-gradient(circle 15px at 100% 0,var(--m)) 100% 0/51% 100% no-repeat;mask:radial-gradient(circle 15px at 0 0,var(--m)) 0 0/51% 100% no-repeat,radial-gradient(circle 15px at 100% 0,var(--m)) 100% 0/51% 100% no-repeat}
+.stub::before{content:"";position:absolute;top:-1px;left:24px;right:24px;border-top:3px dashed var(--red)}
+.hearts{display:flex;flex-wrap:wrap;gap:8px}
+.hearts svg{width:32px;height:32px;fill:none;stroke:var(--red);stroke-width:1.6}
+.hearts .on{fill:var(--red)}
+.sub{margin:12px 0 0;font-size:18px;white-space:pre-line;overflow-wrap:anywhere}
+.opts{display:grid;gap:10px}
+.opts button{background:#fff;border:2px solid var(--ink);border-radius:10px;padding:13px 18px;text-align:left;font-weight:700;font-size:18px;line-height:1.3;box-shadow:0 4px 0 var(--ink);transition:transform .1s,box-shadow .1s;overflow-wrap:anywhere}
+.opts button:active,.opts .sel{transform:translateY(4px);box-shadow:none}
+.opts .sel{background:var(--blue);border-color:var(--blue);color:#fff}
+@media(hover:hover){.opts button:not(.sel):hover{background:#fff0f3}}
+.link{background:none;border:0;padding:8px;text-decoration:underline;text-underline-offset:3px;font-weight:700}
+.on-red{color:#fff}
+.on-red:focus-visible,.acts :focus-visible{outline-color:#fff}
+.printed{display:block;width:min(100%,400px);height:auto;border-radius:12px;animation:in .5s ease-out;-webkit-touch-callout:default;user-select:auto}
+.acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.main{background:#fff;border:0;border-radius:10px;padding:11px 20px;font-weight:700}
+.note{color:#fff;margin:0;text-align:center;max-width:36ch}
+form{width:min(100%,620px);background:#fff;border-radius:14px;padding:26px 22px;display:grid;gap:22px}
+form h1{font-size:34px}
+fieldset{border:0;border-top:2px solid var(--pink);margin:0;padding:18px 0 0;display:grid;gap:12px}
+legend{float:left;width:100%;font-weight:700;font-size:20px;padding:0}
+label{display:grid;gap:4px;font-weight:700;font-size:15px}
+input,textarea{width:100%;font-size:16px;font-weight:500;background:#fff;border:1.5px solid #a77c86;border-radius:8px;padding:10px 12px;resize:vertical;field-sizing:content}
+textarea{min-height:76px}
+.rm{justify-self:start}
+.save{background:var(--blue);color:#fff}
+.plain{background:var(--pink)}
+.err{margin:0;color:#b00020;font-weight:700}
+.err:empty{display:none}
+</style></head><body><main id="app"></main>
+<script type="application/json" id="cfg">{"questions": [{"ask": "Will you go on a date with me???", "sub": "Choose carefully. Your answer gets printed.", "label": "Your answer", "answers": ["Yes, obviously", "Yes, if there's dessert (you're probably picking this one)", "I thought you'd never ask, I'd love to!"]}, {"ask": "What day works best for you?", "sub": "", "label": "When", "answers": ["Friday", "Saturday", "Sunday"]}, {"ask": "What are we eating?", "sub": "Olive Garden (yummmmmmy)\nKorean Bowl Place", "label": "Food", "answers": ["Olive Garden (yummmmmmy)", "Korean Bowl Place", "Surprise me"]}, {"ask": "And after that?", "sub": "", "label": "After", "answers": ["Cool movie", "Casual Drink (depending on day you pick cause of my practice)", "Icecream and games! (brown cow?)", "Movie/games at home :)"]}], "ticketTitle": "Date night", "ticketFor": "Admit two: you and me", "finePrint": "Non-refundable. Hand-holding may occur.", "sendNote": "Now send it to me so it's official."}</script>
+<script>{
+const SRC=document.currentScript.textContent, CSS=document.getElementById('css').textContent;
+const META=document.querySelector('meta[name="claude:search"]').content;
+const app=document.getElementById('app');
+let cfg=JSON.parse(document.getElementById('cfg').textContent);
+let step=0, ans=[], draft=null, canEdit=false, downloads=null, run=0;
+const HEART='M12 21C5 15 2 11.5 2 7.6A5.2 5.2 0 0 1 12 5.6 5.2 5.2 0 0 1 22 7.6C22 11.5 19 15 12 21Z';
+const copy=o=>JSON.parse(JSON.stringify(o));
+
+function el(tag,props,...kids){
+  const e=Object.assign(document.createElement(tag),props||{});
+  e.append(...kids.filter(k=>k!=null)); return e;
+}
+function hearts(){
+  const d=el('div',{className:'hearts',role:'img',ariaLabel:ans.filter(Boolean).length+' of '+cfg.questions.length+' answered'});
+  d.innerHTML=cfg.questions.map((q,i)=>`<svg viewBox="0 0 24 24" class="${ans[i]?'on':''}"><path d="${HEART}"/></svg>`).join('');
+  return d;
+}
+function editBtn(){
+  return canEdit?el('button',{className:'link on-red',type:'button',textContent:'Edit questions and answers',onclick(){draft=copy(cfg);render(true)}}):null;
+}
+function render(scroll){
+  run++;
+  if(scroll)scrollTo(0,0);
+  if(draft)return editor();
+  if(step>=cfg.questions.length)return finish();
+  const q=cfg.questions[step];
+  const opts=el('div',{className:'opts'},...q.answers.map(a=>el('button',{type:'button',textContent:a,className:ans[step]===a?'sel':'',onclick(){pick(a,this)}})));
+  const h=el('h1',{textContent:q.ask,tabIndex:-1});
+  app.replaceChildren(el('section',{className:'ticket'},
+    el('div',{className:'top'},el('div',{},h,q.sub?el('p',{className:'sub',textContent:q.sub}):null),opts),
+    el('div',{className:'stub'},hearts(),step?el('button',{className:'link',type:'button',textContent:'Back',onclick(){step--;render(true)}}):null)
+  ),editBtn()||'');
+}
+function pick(a,btn){
+  if(btn.dataset.busy)return;
+  ans[step]=a;
+  btn.parentNode.querySelectorAll('button').forEach(b=>{b.dataset.busy=1;b.className=b===btn?'sel':''});
+  app.querySelector('.hearts').replaceWith(hearts());
+  const r=run;
+  setTimeout(()=>{if(r===run){step++;render(true)}},420);
+}
+function asText(){
+  return [cfg.ticketTitle,cfg.ticketFor,'',...cfg.questions.map((q,i)=>q.label+': '+(ans[i]||'')),'',cfg.finePrint].join('\n').trim();
+}
+function wrap(c,text,w){
+  const out=[];let line='';
+  for(let word of String(text).split(/\s+/)){
+    while(c.measureText(word).width>w){
+      let n=word.length;while(n>1&&c.measureText(word.slice(0,n)).width>w)n--;
+      if(line){out.push(line);line=''}
+      out.push(word.slice(0,n));word=word.slice(n);
+    }
+    const t=line?line+' '+word:word;
+    if(c.measureText(t).width>w){out.push(line);line=word}else line=t;
+  }
+  if(line)out.push(line);return out;
+}
+async function drawTicket(){
+  try{await Promise.race([Promise.all([document.fonts.load('90px Shrikhand'),document.fonts.load('700 40px Figtree'),document.fonts.load('500 40px Figtree')]),new Promise(r=>setTimeout(r,4000))])}catch(e){}
+  const W=1080,M=60,P=130,IW=W-P*2,cv=document.createElement('canvas'),c=cv.getContext('2d');
+  const F={t:'128px Shrikhand, Georgia, serif',f:'700 42px Figtree, sans-serif',l:'500 34px Figtree, sans-serif',a:'700 54px Figtree, sans-serif',s:'500 32px Figtree, sans-serif'};
+  const lay=[];let y=M+80;
+  const put=(txt,font,lh,col)=>{if(!txt)return;c.font=font;for(const s of wrap(c,txt,IW)){lay.push([s,font,y+lh*.78,col]);y+=lh}};
+  put(cfg.ticketTitle,F.t,136,'#d3203a');y+=14;put(cfg.ticketFor,F.f,54,'#3d0613');y+=44;
+  const rules=[];
+  cfg.questions.forEach((q,i)=>{rules.push(y);y+=28;put(q.label,F.l,44,'#3d0613');put(ans[i]||'',F.a,66,'#2137d6');y+=28});
+  y+=24;const perf=y;y+=56;const hy=y;y+=84+28;
+  put(cfg.finePrint,F.s,44,'#3d0613');
+  put('Issued '+new Date().toLocaleDateString(undefined,{year:'numeric',month:'long',day:'numeric'}),F.s,44,'#3d0613');
+  y+=48;const H=y+M;
+  cv.width=W;cv.height=H;
+  c.fillStyle='#d3203a';c.fillRect(0,0,W,H);
+  c.fillStyle='#b8162f';for(let k=0;k<20;k++){const a=k*Math.PI/10;c.beginPath();c.moveTo(W/2,H*.42);c.lineTo(W/2+3000*Math.cos(a),H*.42+3000*Math.sin(a));c.lineTo(W/2+3000*Math.cos(a+.157),H*.42+3000*Math.sin(a+.157));c.fill()}
+  const R=36,N=38,x0=M,x1=W-M,y0=M,y1=H-M;
+  c.fillStyle='#ffd3dc';c.beginPath();c.moveTo(x0+R,y0);c.arcTo(x1,y0,x1,y0+R,R);c.lineTo(x1,perf-N);c.arc(x1,perf,N,-Math.PI/2,Math.PI/2,true);c.arcTo(x1,y1,x1-R,y1,R);c.arcTo(x0,y1,x0,y1-R,R);c.lineTo(x0,perf+N);c.arc(x0,perf,N,Math.PI/2,-Math.PI/2,true);c.arcTo(x0,y0,x0+R,y0,R);c.fill();
+  c.strokeStyle='#d3203a';c.lineWidth=7;c.setLineDash([20,16]);c.beginPath();c.moveTo(x0+62,perf);c.lineTo(x1-62,perf);c.stroke();c.setLineDash([]);
+  c.lineWidth=3;c.strokeStyle='#eba0ae';for(const r of rules){c.beginPath();c.moveTo(P,r);c.lineTo(W-P,r);c.stroke()}
+  for(const [s,f,ty,col] of lay){c.font=f;c.fillStyle=col;c.fillText(s,P,ty)}
+  const n=cfg.questions.length,gap=Math.min(104,IW/n);c.fillStyle='#d3203a';
+  for(let i=0;i<n;i++){c.save();c.translate(P-7+i*gap,hy-6);c.scale(3.7,3.7);c.fill(new Path2D(HEART));c.restore()}
+  return cv;
+}
+async function finish(){
+  const r=run,cv=await drawTicket();
+  if(r!==run)return;
+  const url=cv.toDataURL('image/png');
+  const bytes=Uint8Array.from(atob(url.split(',')[1]),ch=>ch.charCodeAt(0));
+  const file=new File([bytes],'date-ticket.png',{type:'image/png'});
+  const msg=el('p',{className:'note',role:'status',textContent:cfg.sendNote+' Press and hold the ticket to save or share the picture.'});
+  const acts=el('div',{className:'acts'});
+  let can=false;try{can=navigator.canShare&&navigator.canShare({files:[file]})&&!window.claude}catch(e){}
+  if(can)acts.append(el('button',{type:'button',className:'main',textContent:'Send ticket',async onclick(){
+    try{await navigator.share({files:[file]})}catch(e){if(e.name!=='AbortError')msg.textContent='Sharing is blocked here. Press and hold the ticket to save or share it.'}}}));
+  if(downloads)acts.append(el('button',{type:'button',className:'main',textContent:'Save picture',async onclick(){
+    try{await downloads.save({filename:'date-ticket.png',data:new Blob([bytes],{type:'image/png'})});msg.textContent='Saved. Now send it over.'}
+    catch(e){msg.textContent='That did not save. Press and hold the ticket instead.'}}}));
+  acts.append(el('button',{type:'button',className:'main',textContent:'Copy as text',async onclick(){
+    try{await navigator.clipboard.writeText(asText());msg.textContent='Copied. Paste it into a message.'}
+    catch(e){msg.textContent='Copying is blocked here. Press and hold the ticket instead.'}}}));
+  app.replaceChildren(el('img',{className:'printed',src:url,alt:asText(),width:cv.width,height:cv.height}),msg,acts,
+    el('button',{type:'button',className:'link on-red',textContent:'Change my answers',onclick(){step=0;render(true)}}),editBtn()||'');
+}
+
+/* Editor, shown only to people who can edit the page */
+function field(id,name,obj,key,area){
+  const isList=Array.isArray(obj[key]);
+  const i=el(area?'textarea':'input',{id,value:isList?obj[key].join('\n'):obj[key],oninput(){obj[key]=isList?this.value.split('\n'):this.value}});
+  return el('label',{htmlFor:id},name,i);
+}
+function editor(){
+  const err=el('p',{className:'err',role:'alert'});
+  const save=el('button',{className:'main save',textContent:'Save changes'});
+  const f=el('form',{noValidate:true,async onsubmit(e){
+    e.preventDefault();
+    const d=copy(draft);
+    for(const q of d.questions){q.answers=q.answers.map(a=>a.trim()).filter(Boolean);q.ask=q.ask.trim()}
+    const bad=d.questions.findIndex(q=>!q.ask||!q.answers.length);
+    if(bad>=0){err.textContent=(bad?'Question '+(bad+1):'The first page')+' needs a question and at least one answer.';return}
+    save.disabled=true;save.textContent='Saving';err.textContent='';
+    const old={cfg,step,ans,draft};
+    try{
+      const art=await window.claude?.use('artifact');
+      if(!art)throw 0;
+      cfg=d;step=0;ans=[];draft=null;
+      await art.publish(pageHTML(d));
+      render(true);
+    }catch(x){
+      ({cfg,step,ans,draft}=old);
+      save.disabled=false;save.textContent='Save changes';
+      err.textContent=x?.code==='conflict'?'A newer version was saved somewhere else. Reload and try again.':'That did not save. Your text is still here, so try again.';
+    }
+  }},
+  el('h1',{textContent:'Edit the invite'}),
+  ...draft.questions.map((q,i)=>el('fieldset',{},el('legend',{textContent:i?'Question '+(i+1):'First page'}),
+    field('ask'+i,'Question',q,'ask',true),field('sub'+i,'Smaller text underneath (optional)',q,'sub',true),
+    field('ans'+i,'Answers to tap, one per line',q,'answers',true),field('lab'+i,'Label on the ticket',q,'label'),
+    draft.questions.length>1&&i?el('button',{type:'button',className:'link rm',textContent:'Remove this question',onclick(){draft.questions.splice(i,1);render()}}):null)),
+  draft.questions.length<8?el('button',{type:'button',className:'main plain rm',textContent:'Add a question',onclick(){draft.questions.push({ask:'',sub:'',label:'',answers:[]});render();document.getElementById('ask'+(draft.questions.length-1)).focus()}}):null,
+  el('fieldset',{},el('legend',{textContent:'The ticket'}),
+    field('tt','Title',draft,'ticketTitle'),field('tf','Line under the title',draft,'ticketFor'),
+    field('fp','Fine print',draft,'finePrint'),field('sn','Message above the send buttons',draft,'sendNote',true)),
+  err,el('div',{className:'acts'},save,el('button',{type:'button',className:'main plain',textContent:'Cancel',onclick(){draft=null;render(true)}})));
+  app.replaceChildren(f);
+}
+function pageHTML(c){
+  const S='<'+'script',E='</'+'script>',esc=s=>s.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+  return '<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n<title>A question for you</title>\n<meta name="claude:search" content="'+esc(META)+'">\n<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;700&family=Shrikhand&display=swap">\n<style id="css">'+CSS+'</style></head><body><main id="app"></main>\n'+S+' type="application/json" id="cfg">'+JSON.stringify(c).replace(/</g,'\\u003c')+E+'\n'+S+'>'+SRC+E+'\n</body></html>';
+}
+
+const hot=window.claude?.hot;
+hot?.snapshot(()=>({step,ans,draft}));
+function start(d){step=d?.step||0;ans=d?.ans||[];draft=d?.draft||null;render()}
+if(hot?.ready)hot.ready(start);else start(hot?.data);
+(async()=>{
+  try{const u=await window.claude?.use('user');if(u&&await u.canEdit()){canEdit=true;if(!draft&&!app.querySelector('.sel'))render()}}catch(e){}
+})();
+(async()=>{
+  try{downloads=await window.claude?.use('downloads')||null;if(downloads&&!draft&&step>=cfg.questions.length)render()}catch(e){}
+})();
+}</script>
+</body></html>
